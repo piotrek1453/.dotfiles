@@ -144,6 +144,10 @@ lzop
 lz4
 curl
 unrar
+## more unpackers for Ark
+7zip
+p7zip
+libarchive
 
 ## network
 qbittorrent
