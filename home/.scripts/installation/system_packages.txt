@@ -10,7 +10,6 @@ git
 base-devel
 ccache
 sccache
-zccache
 npm
 pnpm
 fzf
