@@ -19,9 +19,9 @@ bc
 opencode
 hyperfine
 # container stuff
-podman
-podman-compose
-podman-docker
+# podman
+# podman-compose
+# podman-docker
 netavark
 aardvark-dns
 ## linters/formatters
