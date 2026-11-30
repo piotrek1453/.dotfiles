@@ -60,6 +60,7 @@ visual-studio-code-insiders-bin
 
 # desktop (kde/plasma)
 plasma-meta
+sddm-kcm
 flatpak
 discover
 flatpak-kcm
@@ -181,6 +182,7 @@ virt-manager
 dbeaver
 wine
 winetricks
+iw
 
 # label printer
 cups
