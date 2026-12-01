@@ -83,3 +83,9 @@ if [[ -n "${COPILOT_TERMINAL:-}" ]]; then
 	flyline editor --show-inline-history false
 	flyline suggestions --auto-suggest false
 fi
+
+# Source machine-specific settings
+# .bashrc.local is not tracked by git
+if [ -f ~/.bashrc.local ]; then
+	source ~/.bashrc.local
+fi
