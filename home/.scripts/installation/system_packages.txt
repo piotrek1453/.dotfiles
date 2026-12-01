@@ -129,6 +129,8 @@ firewalld
 deadbeef
 ## photos development
 darktable
+digikam
+exiftool
 gimp
 krita
 kolourpaint
