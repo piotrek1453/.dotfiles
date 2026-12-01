@@ -7,6 +7,7 @@ starship
 
 # dev tools
 git
+git-lfs
 base-devel
 ccache
 sccache
