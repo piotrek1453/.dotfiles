@@ -131,6 +131,7 @@ deadbeef
 darktable
 digikam
 exiftool
+qview
 gimp
 krita
 kolourpaint
