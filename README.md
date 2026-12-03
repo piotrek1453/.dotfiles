@@ -65,10 +65,12 @@ they are not already installed, so `lspmux.service` can be started automatically
 The optional `system-config` target installs `system/etc/pacman.conf` and
 `system/etc/makepkg.conf` into `/etc` using `sudo`. It is not part of `all` and
 replaces the active system configuration, so inspect those files before running
-it. The Arch-based container test runs this target before the full installation
-to verify package builds with these settings. Container-only environments can
-set `PACMAN_DISABLE_SANDBOX=1` when the runtime does not support pacman's
-Landlock sandbox.
+it. The makepkg configuration uses zccache for C, C++, and Rust builds when it
+is installed; earlier bootstrap builds run without a compiler cache. The
+Arch-based container test runs this target before the full installation to
+verify package builds with these settings. Container-only environments can set
+`PACMAN_DISABLE_SANDBOX=1` when the runtime does not support pacman's Landlock
+sandbox.
 
 The `firefox` step updates the Arkenfox profile only when
 `$HOME/.mozilla/firefox/arkenfox` exists, and is intentionally not part of `all`
