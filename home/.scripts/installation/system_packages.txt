@@ -121,6 +121,8 @@ sndio
 power-profiles-daemon
 rclone
 syncthing
+syncthingtray
+syncthingtray-plasma
 steam
 chirp-next
 obs-studio
