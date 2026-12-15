@@ -113,7 +113,7 @@ for boot image generation in /boot/refind_linux.conf:
 and if using Dracut for boot image generation:
 
 ```bash
-# TODO: fill this out
+"Boot with standard options"  "rd.luks.uuid=<UUID> rd.luks.name=<UUID>=root root=/dev/mapper/root rw rootfstype=btrfs zswap.enabled=0 nvidia_drm.modeset=1 rd.luks.options=no-read-workqueue,no-write-workqueue,allow-discards"
 
 ```
 
@@ -122,7 +122,7 @@ encrypted partitions that get encrypted at startup these settings need to be
 enabled in /etc/crypttab. Example for dracut:
 
 ```bash
-# TODO: fill this out
+ainstnvme1n1p1 UUID=<UUID> /etc/cryptsetup-keys.d/ainstnvme1n1p1.key luks,key-slot=1,discard,no-read-workqueue,no-write-workqueue
 ```
 
 After this is done you can also enable SSD trim timer like so
