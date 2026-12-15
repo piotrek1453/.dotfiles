@@ -40,9 +40,8 @@ checkout of this repository. It installs system packages with `paru`, builds the
 local `paru` package when needed, configures Rust nightly, global pnpm packages
 and the Flatpak applications listed in
 `home/.scripts/installation/flatpak_packages.txt`, and links files from `home/`
-with GNU Stow. Re-running the
-targets is supported; already configured components are detected and skipped
-where possible.
+with GNU Stow. Re-running the targets is supported; already configured
+components are detected and skipped where possible.
 
 The `flatpak` target installs applications for the current user only. It uses
 the default Flatpak sandbox without adding filesystem or device access, while
@@ -55,12 +54,13 @@ are versioned in `.pre-commit-config.yaml`; the configured hooks remove trailing
 whitespace, ensure a final newline and format shell scripts with `shfmt`.
 
 The `systemd` target reloads the user systemd manager and enables and starts all
-timer and service units listed in `home/.scripts/installation/systemd.sh`. It
-is safe to run repeatedly. It requires an active `systemd --user` manager and
-the units linked into `$HOME` by the `stow` target. Add future unit names to the
+timer and service units listed in `home/.scripts/installation/systemd.sh`. It is
+safe to run repeatedly. It requires an active `systemd --user` manager and the
+units linked into `$HOME` by the `stow` target. Add future unit names to the
 `USER_TIMERS` or `USER_SERVICES` list in that script. The Rust step installs the
 Cargo packages listed in `home/.scripts/installation/rust_packages.txt` when
-they are not already installed, so `lspmux.service` can be started automatically.
+they are not already installed, so `lspmux.service` can be started
+automatically.
 
 The optional `system-config` target installs `system/etc/pacman.conf` and
 `system/etc/makepkg.conf` into `/etc` using `sudo`. It is not part of `all` and
@@ -80,9 +80,9 @@ when an unmanaged file already occupies a target path; resolve such conflicts
 before retrying.
 
 Some steps execute installers or update scripts downloaded from the network
-(pnpm and Arkenfox). Review that trust boundary before running
-`all`. The VS Code installer script was removed because VS Code is installed
-from the AUR package list.
+(pnpm and Arkenfox). Review that trust boundary before running `all`. The VS
+Code installer script was removed because VS Code is installed from the AUR
+package list.
 
 ## Continuous integration
 
@@ -92,3 +92,45 @@ repository hooks during the build, so a broken installation or formatting
 configuration fails CI. Building the image includes compiling `paru` and
 installing the complete Arch package list, so the workflow is intentionally an
 integration test rather than a fast lint-only job.
+
+## Manual tweaks
+
+Here's a list of settings that weren't automated for example because of hardware
+dependency etc. but can be enabled possibly improving usage experience.
+
+### Disabling read+write workqueues and enabling discard
+
+> [!IMPORTANT] THIS ONLY APPLIES FOR LUKS-ENCRYPTED SYSTEM
+
+If SSD-based system ocasionally freezes tweaking these settings can help.
+Example of how to set them for root if using reFIND bootloader and mkinitcpio
+for boot image generation in /boot/refind_linux.conf:
+
+```bash
+"Arch Linux (linux)" "cryptdevice=PARTUUID=<UUID>:root:no-read-workqueue,no-write-workqueue,allow-discards root=/dev/mapper/root zswap.enabled=0 rootflags=subvol=@ rw rootfstype=btrfs initrd=\initramfs-linux.img"
+```
+
+and if using Dracut for boot image generation:
+
+```bash
+# TODO: fill this out
+
+```
+
+However keep in mind this only works for the boot drive. If you have other
+encrypted partitions that get encrypted at startup these settings need to be
+enabled in /etc/crypttab. Example for dracut:
+
+```bash
+# TODO: fill this out
+```
+
+After this is done you can also enable SSD trim timer like so
+
+```bash
+systemctl enable --now fstrim.timer
+```
+
+### Replacing mkinitcpio with dracut or Booster
+
+TODO: fill this out
