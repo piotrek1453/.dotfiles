@@ -21,6 +21,7 @@ make -C home/.scripts/installation pnpm
 make -C home/.scripts/installation hooks
 make -C home/.scripts/installation systemd
 make -C home/.scripts/installation system-config
+make -C home/.scripts/installation zccache-wrappers
 make -C home/.scripts/installation firefox
 ```
 
@@ -60,15 +61,18 @@ units linked into `$HOME` by the `stow` target. Add future unit names to the
 `USER_TIMERS` or `USER_SERVICES` list in that script. The Rust step installs the
 Cargo packages listed in `home/.scripts/installation/rust_packages.txt` when
 they are not already installed, so `lspmux.service` can be started
-automatically.
+automatically. `zccache.service` starts the zccache daemon at user login, so
+compiler-cache status is available after restarting.
 
 The optional `system-config` target installs `system/etc/pacman.conf` and
 `system/etc/makepkg.conf` into `/etc` using `sudo`. It is not part of `all` and
 replaces the active system configuration, so inspect those files before running
-it. The makepkg configuration uses zccache for C, C++, and Rust builds when it
-is installed; earlier bootstrap builds run without a compiler cache. The
-Arch-based container test runs this target before the full installation to
-verify package builds with these settings. Container-only environments can set
+it. The separate `zccache-wrappers` target depends on `packages` and installs
+wrappers for available supported compilers into `/usr/local/bin`; these call
+their corresponding `/usr/bin` compiler through zccache. The makepkg
+configuration keeps `!ccache` enabled because the wrappers provide zccache
+integration instead. The Arch-based container test runs `system-config` first,
+then installs packages and their wrappers. Container-only environments can set
 `PACMAN_DISABLE_SANDBOX=1` when the runtime does not support pacman's Landlock
 sandbox.
 

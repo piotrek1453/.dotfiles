@@ -1,0 +1,10 @@
+[Unit]
+Description=zccache daemon
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zccache start
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
