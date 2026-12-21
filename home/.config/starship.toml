@@ -1,27 +1,16 @@
 add_newline = false
 
 format = """
-[╭─](bold blue)$os$directory\
+$os$directory\
 $python\
 $nodejs\
 $rust\
 $golang\
 $git_branch$git_status\
-$fill\
-[ ](bold blue)[ $time ](bold yellow)\
-\n[╰─](bold blue)$character
+$character\
 """
 
 right_format = ""
-
-[fill]
-symbol = "─"
-style = "bold blue"
-
-[time]
-disabled = false
-format = "$time"
-time_format = "%H:%M:%S"
 
 [character]
 success_symbol = "[❯](bold green)"
@@ -35,7 +24,8 @@ format = "[$symbol ](bold white)"
 Arch = ""
 
 [directory]
-format = "[  $path ](bold cyan)"
+format = "[ $path ](bold cyan)"
+home_symbol = ""
 truncation_length = 3
 truncate_to_repo = true
 
