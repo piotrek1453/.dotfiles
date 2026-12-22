@@ -3,7 +3,7 @@ SHELL := /usr/bin/bash
 INSTALLATION_DIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 REPO_ROOT := $(shell git -C "$(INSTALLATION_DIR)" rev-parse --show-toplevel 2>/dev/null || realpath "$(INSTALLATION_DIR)/../../..")
 
-.PHONY: all help prerequisites submodules rust paru packages flatpak stow systemd pnpm hooks system-config zccache-wrappers firefox
+.PHONY: all help prerequisites submodules rust paru packages flatpak stow systemd pnpm hooks system-config firefox
 
 all: prerequisites submodules rust paru packages flatpak stow systemd pnpm hooks
 
@@ -24,7 +24,6 @@ help:
 		'  pnpm           Install pnpm and global packages' \
 		'  hooks          Install the pre-commit Git hook' \
 		'  system-config  Install pacman and makepkg config into /etc (optional)' \
-		'  zccache-wrappers Install compiler wrappers after packages (optional)' \
 		'  firefox        Update the Arkenfox profile when present (optional)'
 
 prerequisites:
@@ -63,9 +62,6 @@ hooks: packages
 
 system-config: prerequisites
 	"$(INSTALLATION_DIR)/system-config.sh"
-
-zccache-wrappers: packages
-	"$(INSTALLATION_DIR)/zccache-wrappers.sh"
 
 firefox: stow
 	"$(INSTALLATION_DIR)/firefox.sh"

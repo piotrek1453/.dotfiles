@@ -8,7 +8,6 @@ USER_TIMERS=(
 )
 USER_SERVICES=(
 	'lspmux.service'
-	'zccache.service'
 )
 
 require_command systemctl
